@@ -1,0 +1,147 @@
+<template>
+
+    <div class="slds-box slds-theme_default slds-m-around_medium">
+
+        <!-- HEADER -->
+        <div class="slds-grid slds-grid_align-spread slds-m-bottom_medium">
+
+            <div>
+                <h2 class="slds-text-heading_medium">
+    {objectLabel}
+</h2>
+            </div>
+
+            <div>
+                <slot name="header"></slot>
+            </div>
+
+        </div>
+
+        <!-- SEARCH + EXPORT -->
+        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
+
+            <div class="slds-size_1-of-2">
+
+                <template if:true={enableSearch}>
+                    <lightning-input
+                        type="search"
+                        label="Search"
+                        placeholder="Search records..."
+                        onchange={handleSearch}>
+                    </lightning-input>
+                </template>
+
+            </div>
+
+            <div>
+
+                <template if:true={enableCsvExport}>
+                    <lightning-button
+                        label="Export CSV"
+                        variant="brand"
+                        onclick={handleExport}>
+                    </lightning-button>
+                </template>
+
+            </div>
+
+        </div>
+
+        <!-- LOADING -->
+        <template if:true={isLoading}>
+
+            <div class="table-container">
+
+                <lightning-spinner
+                    alternative-text="Loading"
+                    size="medium">
+                </lightning-spinner>
+
+            </div>
+
+        </template>
+
+        <!-- ERROR -->
+        <template if:true={error}>
+
+            <div
+                class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_medium"
+                role="alert">
+
+                <span>{errorMessage}</span>
+
+            </div>
+
+        </template>
+
+        <!-- DATATABLE -->
+        <template if:true={hasData}>
+
+            <lightning-datatable
+                key-field="Id"
+                data={paginatedData}
+                columns={columns}
+                draft-values={draftValues}
+                sorted-by={uiSortedBy}
+                sorted-direction={sortedDirection}
+                onsort={handleSort}
+                onsave={handleSave}
+                onrowaction={handleRowAction}
+                hide-checkbox-column>
+            </lightning-datatable>
+
+        </template>
+
+        <!-- NO RECORDS -->
+        <template if:false={hasData}>
+
+            <div
+                class="slds-align_absolute-center
+                       slds-p-around_large
+                       no-records">
+
+                No records found
+
+            </div>
+
+        </template>
+
+        <!-- PAGINATION -->
+        <div
+            class="slds-grid
+                   slds-grid_align-center
+                   slds-m-top_medium
+                   pagination-container">
+
+            <lightning-button
+                label="Previous"
+                onclick={handlePrev}
+                disabled={disablePrevious}>
+            </lightning-button>
+
+            <div
+                class="slds-p-horizontal_medium
+                       slds-align_absolute-center">
+
+                Page {pageNumber} of {totalPages}
+
+            </div>
+
+            <lightning-button
+                label="Next"
+                onclick={handleNext}
+                disabled={disableNext}>
+            </lightning-button>
+
+        </div>
+
+        <!-- FOOTER SLOT -->
+        <div class="slds-m-top_medium">
+
+            <slot name="footer"></slot>
+
+        </div>
+
+    </div>
+
+</template>

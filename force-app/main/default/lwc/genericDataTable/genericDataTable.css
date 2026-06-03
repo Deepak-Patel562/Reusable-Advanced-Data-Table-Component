@@ -1,0 +1,43 @@
+:host {
+    display: block;
+
+    /* Design Tokens */
+    --slds-c-button-brand-color-background: #0176d3;
+    --slds-c-button-brand-color-border: #0176d3;
+    --slds-c-button-brand-text-color: #ffffff;
+
+    --slds-c-button-neutral-color-border: #d8dde6;
+}
+
+.table-container {
+    min-height: 200px;
+    position: relative;
+}
+
+.no-records {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #706e6b;
+}
+
+.pagination-container {
+    border-top: 1px solid #d8dde6;
+    padding-top: 1rem;
+}
+
+.slds-box {
+    border-radius: 0.25rem;
+}
+
+/* Responsive support */
+@media only screen and (max-width: 768px) {
+
+    .pagination-container {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .slds-size_1-of-2 {
+        width: 100%;
+    }
+}
